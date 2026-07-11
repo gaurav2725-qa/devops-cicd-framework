@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  test-runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cicd-test-runner
+    environment:
+      - ENV=ci
+    volumes:
+      - ./target:/app/target
+      - ./logs:/app/logs
+    networks:
+      - test-network
+
+networks:
+  test-network:
+    driver: bridge

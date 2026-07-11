@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="DevOps CI/CD Framework"
+       verbose="1"
+       parallel="methods"
+       thread-count="3">
+
+    <test name="Smoke Tests">
+        <classes>
+            <class name="com.devops.automation.tests.SmokeTest"/>
+        </classes>
+    </test>
+
+    <test name="Regression Tests">
+        <classes>
+            <class name="com.devops.automation.tests.RegressionTest"/>
+        </classes>
+    </test>
+
+</suite>

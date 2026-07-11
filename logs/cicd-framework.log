@@ -1,0 +1,20 @@
+2026-07-11 16:30:10 [INFO ] org.testng.internal.Utils - [TestNG] Running:
+  C:\Users\gn777\IdeaProjects\devops-cicd-framework\testng.xml
+
+2026-07-11 16:30:10 [INFO ] com.devops.automation.base.BaseTest - ========== CI/CD TEST SUITE STARTING ==========
+2026-07-11 16:30:10 [INFO ] c.d.automation.config.ConfigManager - Configuration loaded successfully
+2026-07-11 16:30:10 [INFO ] com.devops.automation.base.BaseTest - Environment : ci
+2026-07-11 16:30:10 [INFO ] com.devops.automation.base.BaseTest - Base URL    : https://reqres.in
+2026-07-11 16:30:12 [INFO ] c.devops.automation.client.ApiClient - ApiClient initialised: https://reqres.in/api
+2026-07-11 16:30:12 [INFO ] c.devops.automation.client.ApiClient - GET /users?page=1
+2026-07-11 16:30:12 [INFO ] c.devops.automation.client.ApiClient - GET /users/1
+2026-07-11 16:30:12 [INFO ] c.devops.automation.client.ApiClient - GET /users/2
+2026-07-11 16:30:14 [INFO ] c.devops.automation.tests.SmokeTest - Response time: 1479ms
+2026-07-11 16:30:14 [INFO ] c.devops.automation.tests.SmokeTest - API health check passed — status: 200
+2026-07-11 16:30:15 [INFO ] c.devops.automation.tests.SmokeTest - User data validated — id: 2, email: janet.weaver@reqres.in
+2026-07-11 16:30:15 [INFO ] c.devops.automation.client.ApiClient - POST /users
+2026-07-11 16:30:15 [INFO ] c.devops.automation.client.ApiClient - GET /users/99999
+2026-07-11 16:30:15 [INFO ] c.devops.automation.client.ApiClient - GET /users?page=1
+2026-07-11 16:30:16 [INFO ] c.d.automation.tests.RegressionTest - Total users: 12
+2026-07-11 16:30:16 [INFO ] c.d.automation.tests.RegressionTest - 404 correctly returned for non-existent user
+2026-07-11 16:30:16 [INFO ] c.d.automation.tests.RegressionTest - User created in CI pipeline: CI Test User
