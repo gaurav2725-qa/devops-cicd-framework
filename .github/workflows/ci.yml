@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 jobs:
   test:
@@ -34,31 +32,24 @@ jobs:
       - name: Run Tests
         run: mvn test -B
 
-      - name: Load Allure History
-        uses: actions/checkout@v4
+      - name: Check Allure Results
         if: always()
-        continue-on-error: true
-        with:
-          ref: gh-pages
-          path: gh-pages
+        run: |
+          echo "Checking allure-results directory:"
+          ls -la target/ || echo "No target directory"
+          ls -la target/allure-results/ || echo "No allure-results directory"
 
       - name: Generate Allure Report
-        uses: simple-elf/allure-report-action@master
         if: always()
-        id: allure-report
-        with:
-          allure_results: target/allure-results
-          gh_pages: gh-pages
-          allure_report: allure-report
-          allure_history: allure-history
+        run: mvn allure:report -B
 
-      - name: Deploy To GitHub Pages
+      - name: Deploy Allure Report to GitHub Pages
         if: always()
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
-          publish_dir: allure-history
+          publish_dir: target/site/allure-maven-plugin
 
       - name: Upload Allure Results
         if: always()
