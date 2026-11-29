@@ -3,8 +3,6 @@ package com.devops.automation.client;
 import com.devops.automation.config.ConfigManager;
 import io.restassured.RestAssured;
 import io.restassured.builder.RequestSpecBuilder;
-import io.restassured.filter.log.RequestLoggingFilter;
-import io.restassured.filter.log.ResponseLoggingFilter;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
@@ -32,8 +30,6 @@ public class ApiClient {
                 .setBasePath(apiVersion)
                 .setContentType(ContentType.JSON)
                 .addHeader("x-api-key", apiKey)
-                .addFilter(new RequestLoggingFilter())
-                .addFilter(new ResponseLoggingFilter())
                 .build();
 
         logger.info("ApiClient initialised: {}{}", baseUrl, apiVersion);
