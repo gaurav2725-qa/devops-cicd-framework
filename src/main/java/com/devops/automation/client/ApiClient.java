@@ -23,14 +23,16 @@ public class ApiClient {
     private static void buildRequestSpec() {
         String baseUrl    = ConfigManager.getInstance().get("base.url");
         String apiVersion = ConfigManager.getInstance().get("api.version");
-        String apiKey     = ConfigManager.getInstance().getRequired("api.key");
+        String apiKey     = ConfigManager.getInstance().get("api.key");
 
-        requestSpec = new RequestSpecBuilder()
+        RequestSpecBuilder builder = new RequestSpecBuilder()
                 .setBaseUri(baseUrl)
                 .setBasePath(apiVersion)
-                .setContentType(ContentType.JSON)
-                .addHeader("x-api-key", apiKey)
-                .build();
+                .setContentType(ContentType.JSON);
+        if (apiKey != null && !apiKey.isBlank()) {
+            builder.addHeader("x-api-key", apiKey);
+        }
+        requestSpec = builder.build();
 
         logger.info("ApiClient initialised: {}{}", baseUrl, apiVersion);
     }
