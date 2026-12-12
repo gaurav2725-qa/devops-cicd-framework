@@ -3,6 +3,19 @@
 Java API test project with Maven, TestNG, Allure reporting, Docker, and CI/CD
 examples for GitHub Actions and Jenkins.
 
+## Description and workflow
+
+**Description:** A Java API test project using Maven, TestNG, Allure, and a local WireMock fixture,
+accompanied by CI/CD examples.
+
+**Workflow:**
+1. The Maven test suite starts the local WireMock API fixture.
+2. TestNG runs the API checks against deterministic responses without external credentials.
+3. Review Allure output after the run; use the repository CI/CD configuration for the
+   automation examples.
+
+**Run and validate:** Run `mvn clean test` for the local test suite.
+
 ## Requirements
 
 - Java 17
