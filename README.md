@@ -26,4 +26,9 @@ $env:API_KEY = "<your API key>"
 mvn clean test
 ```
 
-Allure results are written under `allure-results/`.
+Allure results are written under `target/allure-results/`.
+
+The portfolio-level quality strategy and repository map are in
+[`docs/quality-engineering-strategy.md`](docs/quality-engineering-strategy.md).
+This repository demonstrates CI patterns; each linked project remains
+independently built and validated by its own workflow.
